@@ -7,6 +7,8 @@ use App\Http\Controllers\Admin\MenuController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\TestimonialController;
+use App\Http\Controllers\Public\ContactController;
+use App\Http\Controllers\Admin\MessageController;
 use App\Models\Menu;
 use App\Models\Article;
 use App\Models\Gallery;
@@ -38,7 +40,17 @@ Route::get('/', function () {
         ->latest()
         ->take(3)
         ->get();
-    return view('public.home', compact('featuredMenus','testimonials'));
+
+    $galleries= Gallery::latest()->take(6)->get();
+
+    $articles= Article::where('status','published')
+    ->latest()
+    ->take(3)
+    ->get();
+
+
+
+    return view('public.home', compact('featuredMenus','testimonials','galleries','articles'));
 })->name('public.home');
 
 Route::get('/menu', function () {
@@ -64,6 +76,8 @@ Route::get('/galeri', function () {
 Route::get('/kontak', function () {
     return view('public.contact.index');
 })->name('public.contact.index');
+
+Route::post('/kontak',[ContactController::class , 'store'])->name('public.contact.store');
 
 Route::get('/faq', function () {
     return view('public.faq.index');
@@ -120,9 +134,7 @@ Route::prefix('admin')->name('admin.')->group(function (){
             return view('admin.orders.index');
         })->name('orders.index');
 
-        Route::get('/messages', function(){
-            return view('admin.messages.index');
-        })->name('messages.index');
+        Route::resource('messages',MessageController::class);
 
         Route::resource('articles', ArticleController::class);
 

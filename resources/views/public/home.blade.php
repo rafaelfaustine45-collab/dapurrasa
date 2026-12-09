@@ -287,40 +287,17 @@
                     Intip keseruan dapur kami, penyajian makanan yang menggiurkan, dan suasana tempat makan kami yang nyaman.
                 </p>
             </div>
-
             <div class="row g-3">
-                <div class="col-6 col-md-4" data-aos="zoom-in" data-aos-delay="100">
-                    <div class="rounded-4 overflow-hidden shadow-sm ratio ratio-4x3">
-                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&h=450&fit=crop&auto=format" class="w-100 h-100 object-fit-cover" alt="Galeri 1">
-                    </div>
-                </div>
-                <div class="col-6 col-md-4" data-aos="zoom-in" data-aos-delay="150">
-                    <div class="rounded-4 overflow-hidden shadow-sm ratio ratio-4x3">
-                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&h=450&fit=crop&auto=format" class="w-100 h-100 object-fit-cover" alt="Galeri 2">
-                    </div>
-                </div>
-                <div class="col-6 col-md-4" data-aos="zoom-in" data-aos-delay="200">
-                    <div class="rounded-4 overflow-hidden shadow-sm ratio ratio-4x3">
-                        <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?w=600&h=450&fit=crop&auto=format" class="w-100 h-100 object-fit-cover" alt="Galeri 3">
-                    </div>
-                </div>
-                <div class="col-6 col-md-4" data-aos="zoom-in" data-aos-delay="250">
-                    <div class="rounded-4 overflow-hidden shadow-sm ratio ratio-4x3">
-                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&h=450&fit=crop&auto=format" class="w-100 h-100 object-fit-cover" alt="Galeri 4">
-                    </div>
-                </div>
-                <div class="col-6 col-md-4" data-aos="zoom-in" data-aos-delay="300">
-                    <div class="rounded-4 overflow-hidden shadow-sm ratio ratio-4x3">
-                        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&h=450&fit=crop&auto=format" class="w-100 h-100 object-fit-cover" alt="Galeri 5">
-                    </div>
-                </div>
+                @forelse ($galleries as $gallery )
                 <div class="col-6 col-md-4" data-aos="zoom-in" data-aos-delay="350">
                     <div class="rounded-4 overflow-hidden shadow-sm ratio ratio-4x3">
-                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&h=450&fit=crop&auto=format" class="w-100 h-100 object-fit-cover" alt="Galeri 6">
+                        <img src="{{ $gallery->image ? asset('storage/'. $gallery->image) : asset('storage/gallery/default.png') }}" class="w-100 h-100 object-fit-cover" alt="Galeri 6">
                     </div>
                 </div>
+                @empty
+                <div class="col-12 text-muted text-center">Belum ada foto yang di gallery</div>
+                @endforelse
             </div>
-
             <div class="text-center mt-4 pt-2">
                 <a href="{{ route('public.gallery.index') }}" class="btn btn-outline-secondary rounded-pill px-4">
                     Lihat Selengkapnya di Galeri <i class="bi bi-arrow-right ms-1"></i>
@@ -355,7 +332,7 @@
                             "{{ $testimonial->review }}"
                         </p>
                         <div class="d-flex align-items-center gap-3 pt-3 border-top mt-auto">
-                            <img style="object-fit: cover;" src="{{ $testimonial->avatar? asset('storage/'. $testimonial->avatar): 'https://ui-avatars.com/api/?name='. urlencode($testimonial->customer_name).'&background=198754&color=fff'}}" class="rounded-circle" width="45" height="45" alt="Reviewer">
+                            <img style="object-fit: cover;" src="{{ $testimonial->avatar ? asset('storage/'. $testimonial->avatar) : 'https://ui-avatars.com/api/?name='. urlencode($testimonial->customer_name).'&background=198754&color=fff'}}" class="rounded-circle" width="45" height="45" alt="Reviewer">
                             <div>
                                 <h6 class="fw-bold mb-0">{{$testimonial->customer_name}}</h6>
                                 <span class="text-muted small">{{$testimonial->customer_role??'Pelanggan Ramutu'}}</span>
@@ -388,41 +365,24 @@
             </div>
 
             <div class="row g-4">
+                 @forelse($articles as $article)
                 <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
                     <div class="card border-0 rounded-4 overflow-hidden shadow-sm h-100">
-                        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&h=380&fit=crop&auto=format" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Promo">
+                        <img src="{{ $article->thumbnail? asset('storage/'. $article->thumbnail): 'https://placehold.co/600x380?text=No+Image' }}" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Promo">
                         <div class="card-body p-4 d-flex flex-column">
-                            <div class="text-muted small mb-2"><i class="bi bi-calendar3"></i> 28 Oktober 2026 &bull; <span class="badge bg-success">Promo</span></div>
-                            <h5 class="fw-bold mb-2">Promo Gajian: Diskon 20% Paket Makan Siang Bareng Teman</h5>
-                            <p class="text-muted small flex-grow-1">Nikmati potongan harga spesial untuk pembelian minimal 3 porsi menu utama setiap akhir bulan...</p>
-                            <a href="{{ route('public.articles.show', 'promo-gajian-diskon-20') }}" class="text-success fw-bold text-decoration-none mt-auto">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+                            <div class="text-muted small mb-2"><i class="bi bi-calendar3"></i>{{ $article->created_at->format('d m y') }} &bull; <span class="badge bg-success">{{$article->category}}</span></div>
+                            <h5 class="fw-bold mb-2">{{ $article->title}}</h5>
+                            <p class="text-muted small flex-grow-1">{{Str::limit($article->content , 100)}}</p>
+                            <a href="{{ route('public.articles.show', $article->slug) }}"
+                                class="text-success fw-bold text-decoration-none mt-auto">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
                         </div>
                     </div>
                 </div>
-
-                <div class="col-md-4" data-aos="fade-up" data-aos-delay="150">
-                    <div class="card border-0 rounded-4 overflow-hidden shadow-sm h-100">
-                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&h=380&fit=crop&auto=format" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Tips">
-                        <div class="card-body p-4 d-flex flex-column">
-                            <div class="text-muted small mb-2"><i class="bi bi-calendar3"></i> 20 Oktober 2026 &bull; <span class="badge bg-info text-white">Tips Kuliner</span></div>
-                            <h5 class="fw-bold mb-2">Rahasia Bumbu Bakaran Madu Agar Meresap Sempurna</h5>
-                            <p class="text-muted small flex-grow-1">Ketahui cara pengolahan daging dan teknik olesan madu alami agar menghasilkan aroma wangi menggoda...</p>
-                            <a href="{{ route('public.articles.show', 'rahasia-bumbu-bakaran-madu') }}" class="text-success fw-bold text-decoration-none mt-auto">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
-                        </div>
-                    </div>
+                @empty
+                <div class="col-12 text-center py-5">
+                    <p class="text-muted"> Belum Ada Article Boskuu!!</p>
                 </div>
-
-                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-                    <div class="card border-0 rounded-4 overflow-hidden shadow-sm h-100">
-                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&h=380&fit=crop&auto=format" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Event">
-                        <div class="card-body p-4 d-flex flex-column">
-                            <div class="text-muted small mb-2"><i class="bi bi-calendar3"></i> 15 Oktober 2026 &bull; <span class="badge bg-warning text-dark">Katering</span></div>
-                            <h5 class="fw-bold mb-2">Layanan Katering Nasi Kotak untuk Acara Syukuran & Rapat</h5>
-                            <p class="text-muted small flex-grow-1">Kini Dapur Rasa melayani pemesanan nasi kotak praktis dengan menu seimbang, bersih, dan kemasan higienis...</p>
-                            <a href="{{ route('public.articles.show', 'layanan-katering-nasi-kotak') }}" class="text-success fw-bold text-decoration-none mt-auto">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
-                        </div>
-                    </div>
-                </div>
+                @endforelse
             </div>
         </div>
     </section>
@@ -483,7 +443,26 @@
                         <h4 class="fw-bold mb-2">Kirim Pesan / Tanya Menu</h4>
                         <p class="text-muted small mb-4">Isi formulir di bawah ini untuk terhubung langsung dengan tim Dapur Rasa.</p>
 
-                        <form action="#" method="POST">
+
+                        @if (session('success'))
+                            <div class="alert alert-success alert-dismissible fade show">
+                                <i class="ti-check mr-2"></i>
+                                {{ session('success') }}
+                            </div>
+                        @endif
+
+                        @if ($errors->any())
+                            <div class="alert alert-danger">
+                                <ul class="mb-0">
+                                    @foreach ($errors->all() as $error)
+                                    <li>{{$error}}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
+                        <form action="{{ route('public.contact.store') }}" method="POST">
+                            @csrf
                             <div class="mb-3">
                                 <label class="form-label fw-bold small">Nama Lengkap Anda</label>
                                 <input type="text" name="name" class="form-control rounded-pill px-3 py-2" placeholder="Contoh: Budi Pratama" required>
@@ -511,7 +490,7 @@
                                 <label class="form-label fw-bold small">Isi Pesan Anda</label>
                                 <textarea name="message" class="form-control rounded-4 p-3" rows="4" placeholder="Tuliskan detail pesanan katering atau pertanyaan Anda di sini..." required></textarea>
                             </div>
-                            <button type="button" class="btn-hw-primary w-100 justify-content-center" onclick="alert('Form frontend siap! Nanti controller backend Anda yang akan memproses dan menyimpan pesan ini.')">
+                            <button type="submit" class="btn-hw-primary w-100 justify-content-center">
                                 <i class="bi bi-send-fill me-1"></i> Kirim Pesan Sekarang
                             </button>
                         </form>

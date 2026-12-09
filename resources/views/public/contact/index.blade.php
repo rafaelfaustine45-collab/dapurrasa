@@ -16,7 +16,7 @@
             <div class="col-lg-5">
                 <div class="card border-0 rounded-4 shadow-sm p-4 bg-white mb-4">
                     <h4 class="fw-bold mb-4">Informasi Kontak</h4>
-                    
+
                     <div class="d-flex gap-3 mb-4">
                         <div class="bg-success text-white rounded-circle p-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; flex-shrink: 0;">
                             <i class="bi bi-geo-alt-fill fs-5"></i>
@@ -73,7 +73,25 @@
                         Punya saran atau ingin pesan katering dalam jumlah banyak? Kirimkan formulir berikut dan tim kami akan segera membalas.
                     </p>
 
-                    <form action="#" method="POST">
+                    @if (session('success'))
+                        <div class = "alert alert-success alert-dismissible fade show">
+                            <i class = "ti-check mr-2"></i>
+                            {{ session('success') }}
+                        </div>
+                    @endif
+
+                    @if ($errors->any())
+                        <div class="alert alert-danger">
+                            <ul class="mb-0">
+                                @foreach ($errors->all() as $error )
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+                    
+                    <form action="{{ route('public.contact.store') }}" method="POST">
+                        @csrf
                         <div class="mb-3">
                             <label class="form-label fw-bold small">Nama Lengkap</label>
                             <input type="text" name="name" class="form-control rounded-pill px-3 py-2" placeholder="Nama Anda" required>
@@ -105,7 +123,7 @@
                             <textarea name="message" class="form-control rounded-4 p-3" rows="5" placeholder="Tuliskan tanggal acara, jumlah porsi, atau pesan Anda..." required></textarea>
                         </div>
 
-                        <button type="button" class="btn-hw-primary w-100 justify-content-center" onclick="alert('Form frontend siap! Nanti controller backend Anda yang akan memproses dan menyimpan pesan ini.')">
+                        <button type="submit" class="btn-hw-primary w-100 justify-content-center">
                             <i class="bi bi-send-fill me-2"></i> Kirim Formulir Sekarang
                         </button>
                     </form>
