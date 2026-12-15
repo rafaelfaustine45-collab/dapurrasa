@@ -16,10 +16,10 @@
         </div>
     </div>
     @if (session('success'))
-        <div class = "alert alert-success alert-dismissible fade show">
-            <i class = "ti-check mr-2"></i>
-            {{ session('success') }}
-        </div>
+    <div class="alert alert-success alert-dismissible fade show">
+        <i class="ti-check mr-2"></i>
+        {{ session('success') }}
+    </div>
     @endif
     <div class="row">
         <div class="col-lg-12 grid-margin stretch-card">
@@ -39,52 +39,69 @@
                             <tbody>
                                 <!-- Testi 1 -->
                                 @forelse ($testimonials as $testimonial)
-                                    <tr>
-                                        <td>
-                                            <div class="font-weight-bold text-dark">{{ $testimonial->customer_name }}
-                                            </div>
-                                            <small class="text-muted">{{ $testimonial->customer_role }}</small>
-                                        </td>
-                                        <td>
-                                            <span class="text-warning font-weight-bold">
-                                                @for ($i=1; $i <=$testimonial->rating; $i++)
+                                <tr>
+                                    <td>
+                                        <div class="font-weight-bold text-dark">{{ $testimonial->customer_name }}
+                                        </div>
+                                        <small class="text-muted">{{ $testimonial->customer_role }}</small>
+                                    </td>
+                                    <td>
+                                        <span class="text-warning font-weight-bold">
+                                            @for ($i=1; $i <=$testimonial->rating; $i++)
 
-                                                    <i class="ti-star"></i>
+                                                <i class="ti-star"></i>
 
                                                 @endfor
 
                                                 ({{ $testimonial->rating }}/5)
-                                            </span>
-                                        </td>
-                                        <td>"{{ $testimonial->review }}"</td>
-                                        <td><span class="badge badge-success"><i class="ti-check"></i>
-                                                Ditampilkan</span></td>
-                                        <td>
-                                            <button class="btn btn-warning btn-sm p-2 text-white"
+                                        </span>
+                                    </td>
+                                    <td>"{{ $testimonial->review }}"</td>
+                                    <td>
+                                        @if ($testimonial->is_published)
+                                        <span class="badge badge-success">
+                                            <i class="ti-check"></i>
+                                            Ditampilkan</span>
+                                        @else
+                                        <span class="badge badge-danger">
+                                            <i class="ti-na"></i>
+                                            Tidak Ditampilkan</span>
+
+                                        @endif
+                                    </td>
+                                    <td>
+
+                                        <form action="{{ route('admin.testimonials.update', $testimonial->id) }}"
+                                            method="POST" class="d-inline">
+                                            @csrf
+                                            @method('PUT')
+                                            <button type="submit" class="btn btn-warning btn-sm p-2 text-white"
                                                 title="Sembunyikan / Edit">
                                                 <i class="ti-pencil"></i>
                                             </button>
+                                        </form>
 
-                                            <form action = "{{ route('admin.testimonials.destroy', $testimonial->id) }}"
-                                                method="POST" class="d-inline"
-                                                onsubmit="return confirm('yakin ingin hapus  ini bang??')">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button class="btn btn-danger btn-sm p-2"
+
+                                        <form action="{{ route('admin.testimonials.destroy', $testimonial->id) }}"
+                                            method="POST" class="d-inline"
+                                            onsubmit="return confirm('yakin ingin hapus  ini bang??')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button class="btn btn-danger btn-sm p-2"
                                                 onclick="confirm('Hapus testimoni ini?') || event.preventDefault();"
                                                 title="Hapus">
                                                 <i class="ti-trash"></i>
                                             </button>
-                                            </form>
-                                        </td>
-                                    </tr>
-                                    @empty
-                                        <tr>
-                                            <td colspan="6" class="text-center py-4 text-muted">
-                                                Belum ada testimoni
-                                            </td>
-                                        </tr>
-                                    @endforelse
+                                        </form>
+                                    </td>
+                                </tr>
+                                @empty
+                                <tr>
+                                    <td colspan="6" class="text-center py-4 text-muted">
+                                        Belum ada testimoni
+                                    </td>
+                                </tr>
+                                @endforelse
                             </tbody>
                         </table>
                     </div>
@@ -126,8 +143,8 @@
                         </div>
                         <div class="form-group">
                             <label class="font-weight-bold">Isi Testimoni / Review</label>
-                            <textarea name="review" rows="3" class="form-control" placeholder="Tuliskan ulasan pelanggan di sini..."
-                                required></textarea>
+                            <textarea name="review" rows="3" class="form-control"
+                                placeholder="Tuliskan ulasan pelanggan di sini..." required></textarea>
                         </div>
                         <div class="form-group">
                             <label class="font-weight-bold">Pilih Avatar Lu Bro</label>

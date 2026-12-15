@@ -79,7 +79,13 @@ class TestimonialController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $testimonial=Testimonial::findOrFail($id);
+            $testimonial->update([
+                'is_published'=>!$testimonial->is_published
+            ]);
+
+        return back()
+        ->with('success','berhasil boskuuu');
     }
 
     /**

@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Public\ContactController;
+use App\Http\Controllers\Public\TestimonialController as PublicTestimonialController;
 use App\Http\Controllers\Admin\MessageController;
 use App\Models\Menu;
 use App\Models\Article;
@@ -78,6 +79,8 @@ Route::get('/kontak', function () {
 })->name('public.contact.index');
 
 Route::post('/kontak',[ContactController::class , 'store'])->name('public.contact.store');
+
+Route::post('/testimoni',[PublicTestimonialController::class,'store'])->name('public.testimonial.store');
 
 Route::get('/faq', function () {
     return view('public.faq.index');
