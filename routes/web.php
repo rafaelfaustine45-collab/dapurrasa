@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Public\ContactController;
 use App\Http\Controllers\Public\TestimonialController as PublicTestimonialController;
 use App\Http\Controllers\Admin\MessageController;
+use App\Http\Controllers\Admin\SettingController;
 use App\Models\Menu;
 use App\Models\Article;
 use App\Models\Gallery;
@@ -69,18 +70,18 @@ Route::get('/artikel/{slug}', function ($slug) {
     return view('public.articles.show',compact('article'));
 })->name('public.articles.show');
 
-Route::get('/galeri', function () {
+Route::get('/gallery', function () {
     $galleries= Gallery::latest()->get();
     return view('public.gallery.index', compact('galleries'));
 })->name('public.gallery.index');
 
-Route::get('/kontak', function () {
+Route::get('/contact', function () {
     return view('public.contact.index');
 })->name('public.contact.index');
 
-Route::post('/kontak',[ContactController::class , 'store'])->name('public.contact.store');
+Route::post('/contact',[ContactController::class , 'store'])->name('public.contact.store');
 
-Route::post('/testimoni',[PublicTestimonialController::class,'store'])->name('public.testimonial.store');
+Route::post('/testimonial',[PublicTestimonialController::class,'store'])->name('public.testimonial.store');
 
 Route::get('/faq', function () {
     return view('public.faq.index');
@@ -113,9 +114,14 @@ Route::get('/akun/pesanan', function () {
 
 Route::prefix('admin')->name('admin.')->group(function (){
 
-    Route::get('/login', [Authcontroller::class, 'showLoginForm'])->name('login');
-    Route::post('/login', [Authcontroller::class, 'login'])->name('login.post');
-    Route::match(['get','post'], '/logout', [Authcontroller::class, 'logout'])->name('logout');
+    Route::get('/login', [AuthController::class, 'showLoginForm'
+    ])->name('login');
+
+    Route::post('/login', [AuthController::class, 'login'
+    ])->name('login.post');
+
+    Route::match(['get','post'], '/logout', [AuthController::class, 'logout'
+    ])->name('logout');
 
     Route::get('/forgot-password',function (){
         return view('admin.auth.forgot-password');
@@ -145,8 +151,10 @@ Route::prefix('admin')->name('admin.')->group(function (){
 
         Route::resource('testimonials',TestimonialController::class);
 
-        Route::get('/settings', function(){
-            return view('admin.settings.index');
-        })->name('settings.index');
+        Route::get('/settings',[SettingController::class , 'index'
+        ])->name('settings.index');
+
+        Route::put('/settings',[SettingController::class , 'update'
+        ])->name('settings.update');
     });
 });

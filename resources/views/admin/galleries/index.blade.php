@@ -16,20 +16,20 @@
         </div>
     </div>
     @if (session('success'))
-        <div class="alert alert-success alert-dismissible fade show">
-            <i class = "ti-check mr-2"></i>
-            {{ session('success') }}
-        </div>
+    <div class="alert alert-success alert-dismissible fade show">
+        <i class="ti-check mr-2"></i>
+        {{ session('success') }}
+    </div>
     @endif
 
     @if ($errors->any())
-        <div class="alert alert-danger">
-            <ul class="mb-0">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
+    <div class="alert alert-danger">
+        <ul class="mb-0">
+            @foreach ($errors->all() as $error)
+            <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
 
     @endif
 
@@ -37,28 +37,28 @@
     <div class="row">
         <!-- Foto 1 -->
         @forelse ($galleries as $gallery)
-            <div class="col-md-4 col-sm-6 mb-4">
-                <div class="card h-100">
-                    <img src="{{ asset('storage/' . $gallery->image) }}" class="card-img-top"
-                        style="height: 200px; object-fit: cover;" alt="Galeri">
-                    <div class="card-body p-3 d-flex justify-content-between align-items-center">
-                        <div>
-                            <h6 class="font-weight-bold mb-1">{{ $gallery->title }}</h6>
-                            <span class="badge badge-info">{{ $gallery->category }}</span>
-                        </div>
-                        <form action="{{ route('admin.galleries.destroy', $gallery->id) }}" method='POST'
-                            onsubmit="return confirm('yakin mau hapus foto ini mas??');">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-danger btn-sm">
-                                <i class="ti-trash"></i> Hapus
-                            </button>
-                        </form>
+        <div class="col-md-4 col-sm-6 mb-4">
+            <div class="card h-100">
+                <img src="{{ asset('storage/' . $gallery->image) }}" class="card-img-top"
+                    style="height: 200px; object-fit: cover;" alt="Galeri">
+                <div class="card-body p-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="font-weight-bold mb-1">{{ $gallery->title }}</h6>
+                        <span class="badge badge-info">{{ $gallery->category }}</span>
                     </div>
+                    <form action="{{ route('admin.galleries.destroy', $gallery->id) }}" method='POST'
+                        onsubmit="return confirm('yakin mau hapus foto ini mas??');">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger btn-sm">
+                            <i class="ti-trash"></i> Hapus
+                        </button>
+                    </form>
                 </div>
             </div>
+        </div>
         @empty
-            <div class="col-12 text-muted">belum ada foto yang di gallery mas</div>
+        <div class="col-12 text-muted">belum ada foto yang di gallery mas</div>
         @endforelse
     </div>
 

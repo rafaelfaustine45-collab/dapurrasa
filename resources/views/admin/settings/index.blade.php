@@ -5,7 +5,8 @@
             <div class="d-flex justify-content-between align-items-center">
                 <div>
                     <h3 class="font-weight-bold mb-0">Pengaturan Profil Usaha & Website</h3>
-                    <p class="text-muted small">Kelola identitas kedai, nomor WhatsApp pemesanan, jam buka, lokasi Maps, dan akun media sosial.</p>
+                    <p class="text-muted small">Kelola identitas kedai, nomor WhatsApp pemesanan, jam buka, lokasi Maps,
+                        dan akun media sosial.</p>
                 </div>
             </div>
         </div>
@@ -16,14 +17,33 @@
             <div class="card">
                 <div class="card-body">
                     <!-- Nav Tabs Settings -->
+                    @if (session('success'))
+                    <div class="alert alert-success alert-dismisibble fade show">
+                        <i class="ti-check mr-2"></i>
+                        {{ session('success') }}
+                    </div>
+                    @endif
+
+                    @if ($errors->any())
+                    <div class="alert alert-danger">
+                        <ul class="mb-0">
+                            @foreach ($errors->all() as $error )
+                            <li>{{$error}}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                    @endif
+
                     <ul class="nav nav-tabs" id="settingTab" role="tablist">
                         <li class="nav-item">
-                            <a class="nav-link active font-weight-bold" id="profil-tab" data-toggle="tab" href="#profil" role="tab">
+                            <a class="nav-link active font-weight-bold" id="profil-tab" data-toggle="tab" href="#profil"
+                                role="tab">
                                 <i class="ti-home mr-1"></i> Profil Usaha
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link font-weight-bold" id="kontak-tab" data-toggle="tab" href="#kontak" role="tab">
+                            <a class="nav-link font-weight-bold" id="kontak-tab" data-toggle="tab" href="#kontak"
+                                role="tab">
                                 <i class="ti-headphone-alt mr-1"></i> Kontak & WhatsApp
                             </a>
                         </li>
@@ -33,32 +53,40 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link font-weight-bold" id="sosmed-tab" data-toggle="tab" href="#sosmed" role="tab">
+                            <a class="nav-link font-weight-bold" id="sosmed-tab" data-toggle="tab" href="#sosmed"
+                                role="tab">
                                 <i class="ti-share mr-1"></i> Media Sosial & SEO
                             </a>
                         </li>
                     </ul>
 
                     <!-- Tab Contents -->
-                    <form action="#" method="POST" enctype="multipart/form-data">
+                    <form action="{{ route('admin.settings.update') }}" method="POST" enctype="multipart/form-data">
+                        @csrf
+                        @method('PUT')
                         <div class="tab-content py-4" id="settingTabContent">
-                            
+
                             <!-- TAB 1: Profil Usaha -->
                             <div class="tab-pane fade show active" id="profil" role="tabpanel">
                                 <div class="row">
                                     <div class="col-md-6 form-group">
-                                        <label class="font-weight-bold">Nama Usaha / Kedai <span class="text-danger">*</span></label>
-                                        <input type="text" name="shop_name" class="form-control" value="Dapur Rasa" required>
+                                        <label class="font-weight-bold">Nama Usaha / Kedai <span
+                                                class="text-danger">*</span></label>
+                                        <input type="text" name="shop_name" class="form-control" value="{{ $setting->shop_name }}"
+                                            required>
                                     </div>
                                     <div class="col-md-6 form-group">
-                                        <label class="font-weight-bold">Slogan / Tagline <span class="text-danger">*</span></label>
-                                        <input type="text" name="tagline" class="form-control" value="Cita Rasa Kuliner Autentik Nusantara" required>
+                                        <label class="font-weight-bold">Slogan / Tagline <span
+                                                class="text-danger">*</span></label>
+                                        <input type="text" name="tagline" class="form-control"
+                                            value="Cita Rasa Kuliner Autentik Nusantara" required>
                                     </div>
                                 </div>
 
                                 <div class="form-group">
                                     <label class="font-weight-bold">Deskripsi Singkat Usaha</label>
-                                    <textarea name="description" rows="3" class="form-control">Dapur Rasa adalah usaha kuliner UMKM lokal yang menyajikan aneka masakan lezat khas nusantara dengan bahan segar berkualitas, resep turun temurun, halal, dan harga terjangkau.</textarea>
+                                    <textarea name="description" rows="3"
+                                        class="form-control">Dapur Rasa adalah usaha kuliner UMKM lokal yang menyajikan aneka masakan lezat khas nusantara dengan bahan segar berkualitas, resep turun temurun, halal, dan harga terjangkau.</textarea>
                                 </div>
 
                                 <div class="row">
@@ -80,36 +108,46 @@
                             <!-- TAB 2: Kontak & WhatsApp -->
                             <div class="tab-pane fade" id="kontak" role="tabpanel">
                                 <div class="alert alert-info">
-                                    <i class="ti-info-alt mr-1"></i> <strong>Penting:</strong> Nomor WhatsApp di bawah ini akan otomatis menjadi tujuan saat pengunjung mengklik tombol <em>"Pesan via WhatsApp"</em> di seluruh halaman website.
+                                    <i class="ti-info-alt mr-1"></i> <strong>Penting:</strong> Nomor WhatsApp di bawah
+                                    ini akan otomatis menjadi tujuan saat pengunjung mengklik tombol <em>"Pesan via
+                                        WhatsApp"</em> di seluruh halaman website.
                                 </div>
 
                                 <div class="row">
                                     <div class="col-md-6 form-group">
-                                        <label class="font-weight-bold">Nomor WhatsApp Toko (Awali 62) <span class="text-danger">*</span></label>
+                                        <label class="font-weight-bold">Nomor WhatsApp Toko (Awali 62) <span
+                                                class="text-danger">*</span></label>
                                         <div class="input-group">
-                                            <div class="input-group-prepend"><span class="input-group-text"><i class="ti-mobile"></i></span></div>
-                                            <input type="text" name="whatsapp_number" class="form-control" value="6281234567890" required>
+                                            <div class="input-group-prepend"><span class="input-group-text"><i
+                                                        class="ti-mobile"></i></span></div>
+                                            <input type="text" name="whatsapp_number" class="form-control"
+                                                value="6281234567890" required>
                                         </div>
-                                        <small class="text-muted">Format tanpa tanda plus atau spasi, contoh: 6281234567890</small>
+                                        <small class="text-muted">Format tanpa tanda plus atau spasi, contoh:
+                                            6281234567890</small>
                                     </div>
 
                                     <div class="col-md-6 form-group">
                                         <label class="font-weight-bold">Email Resmi Toko</label>
                                         <div class="input-group">
-                                            <div class="input-group-prepend"><span class="input-group-text"><i class="ti-email"></i></span></div>
-                                            <input type="email" name="email" class="form-control" value="pesan@dapurrasa.id">
+                                            <div class="input-group-prepend"><span class="input-group-text"><i
+                                                        class="ti-email"></i></span></div>
+                                            <input type="email" name="email" class="form-control"
+                                                value="pesan@dapurrasa.id">
                                         </div>
                                     </div>
                                 </div>
 
                                 <div class="form-group">
                                     <label class="font-weight-bold">Alamat Lengkap Kedai / Dapur</label>
-                                    <textarea name="address" rows="2" class="form-control">Jl. Melati Raya No. 18, Kebayoran Baru, Jakarta Selatan, DKI Jakarta 12160</textarea>
+                                    <textarea name="address" rows="2"
+                                        class="form-control">Jl. Melati Raya No. 18, Kebayoran Baru, Jakarta Selatan, DKI Jakarta 12160</textarea>
                                 </div>
 
                                 <div class="form-group">
                                     <label class="font-weight-bold">Embed Google Maps (Iframe)</label>
-                                    <textarea name="maps_iframe" rows="3" class="form-control" placeholder="Tempelkan kode <iframe src='...'> dari Google Maps di sini">https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126920.2878939634!2d106.7594779!3d-6.2293867!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e945e34b9d%3A0x5371bf0fdad786a2!2sJakarta%20Selatan!5e0!3m2!1sid!2sid!4v1698912345678!5m2!1sid!2sid</textarea>
+                                    <textarea name="maps_iframe" rows="3" class="form-control"
+                                        placeholder="Tempelkan kode <iframe src='...'> dari Google Maps di sini">https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126920.2878939634!2d106.7594779!3d-6.2293867!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e945e34b9d%3A0x5371bf0fdad786a2!2sJakarta%20Selatan!5e0!3m2!1sid!2sid!4v1698912345678!5m2!1sid!2sid</textarea>
                                 </div>
                             </div>
 
@@ -118,16 +156,19 @@
                                 <div class="row">
                                     <div class="col-md-6 form-group">
                                         <label class="font-weight-bold">Jam Buka Hari Kerja (Senin - Jumat)</label>
-                                        <input type="text" name="hours_weekday" class="form-control" value="09.00 - 21.30 WIB">
+                                        <input type="text" name="hours_weekday" class="form-control"
+                                            value="09.00 - 21.30 WIB">
                                     </div>
                                     <div class="col-md-6 form-group">
                                         <label class="font-weight-bold">Jam Buka Akhir Pekan (Sabtu - Minggu)</label>
-                                        <input type="text" name="hours_weekend" class="form-control" value="08.30 - 22.00 WIB">
+                                        <input type="text" name="hours_weekend" class="form-control"
+                                            value="08.30 - 22.00 WIB">
                                     </div>
                                 </div>
                                 <div class="form-group">
                                     <label class="font-weight-bold">Catatan Pengiriman / Last Order</label>
-                                    <input type="text" name="last_order_note" class="form-control" value="Pesanan terakhir diterima 30 menit sebelum kedai tutup.">
+                                    <input type="text" name="last_order_note" class="form-control"
+                                        value="Pesanan terakhir diterima 30 menit sebelum kedai tutup.">
                                 </div>
                             </div>
 
@@ -137,29 +178,37 @@
                                     <div class="col-md-6 form-group">
                                         <label class="font-weight-bold">Akun Instagram</label>
                                         <div class="input-group">
-                                            <div class="input-group-prepend"><span class="input-group-text"><i class="ti-instagram"></i></span></div>
-                                            <input type="text" name="instagram_url" class="form-control" value="https://instagram.com/dapurrasa.id">
+                                            <div class="input-group-prepend"><span class="input-group-text"><i
+                                                        class="ti-instagram"></i></span></div>
+                                            <input type="text" name="instagram_url" class="form-control"
+                                                value="https://instagram.com/dapurrasa.id">
                                         </div>
                                     </div>
                                     <div class="col-md-6 form-group">
                                         <label class="font-weight-bold">Akun TikTok</label>
                                         <div class="input-group">
-                                            <div class="input-group-prepend"><span class="input-group-text"><i class="ti-video-camera"></i></span></div>
-                                            <input type="text" name="tiktok_url" class="form-control" value="https://tiktok.com/@dapurrasa.id">
+                                            <div class="input-group-prepend"><span class="input-group-text"><i
+                                                        class="ti-video-camera"></i></span></div>
+                                            <input type="text" name="tiktok_url" class="form-control"
+                                                value="https://tiktok.com/@dapurrasa.id">
                                         </div>
                                     </div>
                                     <div class="col-md-6 form-group">
                                         <label class="font-weight-bold">Facebook Page</label>
                                         <div class="input-group">
-                                            <div class="input-group-prepend"><span class="input-group-text"><i class="ti-facebook"></i></span></div>
-                                            <input type="text" name="facebook_url" class="form-control" value="https://facebook.com/dapurrasa">
+                                            <div class="input-group-prepend"><span class="input-group-text"><i
+                                                        class="ti-facebook"></i></span></div>
+                                            <input type="text" name="facebook_url" class="form-control"
+                                                value="https://facebook.com/dapurrasa">
                                         </div>
                                     </div>
                                     <div class="col-md-6 form-group">
                                         <label class="font-weight-bold">Channel YouTube (Opsional)</label>
                                         <div class="input-group">
-                                            <div class="input-group-prepend"><span class="input-group-text"><i class="ti-youtube"></i></span></div>
-                                            <input type="text" name="youtube_url" class="form-control" value="https://youtube.com/@dapurrasa">
+                                            <div class="input-group-prepend"><span class="input-group-text"><i
+                                                        class="ti-youtube"></i></span></div>
+                                            <input type="text" name="youtube_url" class="form-control"
+                                                value="https://youtube.com/@dapurrasa">
                                         </div>
                                     </div>
                                 </div>
@@ -167,7 +216,7 @@
                         </div>
 
                         <hr class="mt-2 mb-4">
-                        <button type="button" class="btn btn-primary font-weight-bold px-4" onclick="alert('Form pengaturan siap disambungkan ke backend controller update method Anda!')">
+                        <button type="submit" class="btn btn-primary font-weight-bold px-4">
                             <i class="ti-save mr-1"></i> Simpan Seluruh Pengaturan
                         </button>
                     </form>
@@ -177,4 +226,3 @@
     </div>
 
 </x-admin>
-

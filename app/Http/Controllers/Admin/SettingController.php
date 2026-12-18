@@ -16,7 +16,7 @@ class SettingController extends Controller
     {
         $setting=Setting::firstorCreate([],[
             'shop_name'=>'DapurRasa',
-            'whatsapp_number'=>'62897654321',
+            'whatsapp_number'=>'6281280759980',
         ]);
         return view('admin.settings.index',compact('setting'));
     }
