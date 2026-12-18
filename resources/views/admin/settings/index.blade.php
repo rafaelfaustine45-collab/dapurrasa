@@ -18,7 +18,7 @@
                 <div class="card-body">
                     <!-- Nav Tabs Settings -->
                     @if (session('success'))
-                    <div class="alert alert-success alert-dismisibble fade show">
+                    <div class="alert alert-success alert-dismissible fade show">
                         <i class="ti-check mr-2"></i>
                         {{ session('success') }}
                     </div>
@@ -79,27 +79,31 @@
                                         <label class="font-weight-bold">Slogan / Tagline <span
                                                 class="text-danger">*</span></label>
                                         <input type="text" name="tagline" class="form-control"
-                                            value="Cita Rasa Kuliner Autentik Nusantara" required>
+                                            value="{{ $setting->tagline }}" required>
                                     </div>
                                 </div>
 
                                 <div class="form-group">
                                     <label class="font-weight-bold">Deskripsi Singkat Usaha</label>
                                     <textarea name="description" rows="3"
-                                        class="form-control">Dapur Rasa adalah usaha kuliner UMKM lokal yang menyajikan aneka masakan lezat khas nusantara dengan bahan segar berkualitas, resep turun temurun, halal, dan harga terjangkau.</textarea>
+                                        class="form-control">{{ $setting->description }}</textarea>
                                 </div>
 
                                 <div class="row">
                                     <div class="col-md-6 form-group">
                                         <label class="font-weight-bold">Upload Logo Usaha</label>
+                                        @if ($setting->logo)
+                                        <img src="{{ asset('storage/'.$setting->logo) }}" alt="{{ $setting->logo }}" class="rounded mb-2 d-block" style="width: 55px; height:55px ; object-fit:cover">
+                                        @else
+                                        <span class="badge badge-secondary"> Gaada logo bang</span>                                        @endif
                                         <input type="file" name="logo" class="form-control-file" accept="image/*">
                                         <small class="text-muted">Logo toko berlatar transparan (PNG). Maks 1MB.</small>
                                     </div>
                                     <div class="col-md-6 form-group">
                                         <label class="font-weight-bold">Status Buka Kedai Hari Ini</label>
                                         <select name="is_open" class="form-control">
-                                            <option value="1" selected>Buka (Menerima Pesanan)</option>
-                                            <option value="0">Tutup Sementara / Libur</option>
+                                            <option value="1" {{ $setting->is_open ? 'selected':''}}> Buka bosku</option>
+                                            <option value="0" {{ !$setting->is_open ? 'selected':''}}>Wes tutup bosku</option>
                                         </select>
                                     </div>
                                 </div>
@@ -121,7 +125,7 @@
                                             <div class="input-group-prepend"><span class="input-group-text"><i
                                                         class="ti-mobile"></i></span></div>
                                             <input type="text" name="whatsapp_number" class="form-control"
-                                                value="6281234567890" required>
+                                                value="{{ $setting->whatsapp_number }}" required>
                                         </div>
                                         <small class="text-muted">Format tanpa tanda plus atau spasi, contoh:
                                             6281234567890</small>
@@ -133,7 +137,7 @@
                                             <div class="input-group-prepend"><span class="input-group-text"><i
                                                         class="ti-email"></i></span></div>
                                             <input type="email" name="email" class="form-control"
-                                                value="pesan@dapurrasa.id">
+                                                value="{{ $setting->email }}">
                                         </div>
                                     </div>
                                 </div>
@@ -141,13 +145,13 @@
                                 <div class="form-group">
                                     <label class="font-weight-bold">Alamat Lengkap Kedai / Dapur</label>
                                     <textarea name="address" rows="2"
-                                        class="form-control">Jl. Melati Raya No. 18, Kebayoran Baru, Jakarta Selatan, DKI Jakarta 12160</textarea>
+                                        class="form-control">{{$setting->address}}</textarea>
                                 </div>
 
                                 <div class="form-group">
                                     <label class="font-weight-bold">Embed Google Maps (Iframe)</label>
                                     <textarea name="maps_iframe" rows="3" class="form-control"
-                                        placeholder="Tempelkan kode <iframe src='...'> dari Google Maps di sini">https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126920.2878939634!2d106.7594779!3d-6.2293867!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e945e34b9d%3A0x5371bf0fdad786a2!2sJakarta%20Selatan!5e0!3m2!1sid!2sid!4v1698912345678!5m2!1sid!2sid</textarea>
+                                        placeholder="Tempelkan kode <iframe src='...'> dari Google Maps di sini">{{$setting->maps_iframe}}</textarea>
                                 </div>
                             </div>
 
@@ -157,18 +161,18 @@
                                     <div class="col-md-6 form-group">
                                         <label class="font-weight-bold">Jam Buka Hari Kerja (Senin - Jumat)</label>
                                         <input type="text" name="hours_weekday" class="form-control"
-                                            value="09.00 - 21.30 WIB">
+                                            value="{{ $setting->hours_weekday }}">
                                     </div>
                                     <div class="col-md-6 form-group">
                                         <label class="font-weight-bold">Jam Buka Akhir Pekan (Sabtu - Minggu)</label>
                                         <input type="text" name="hours_weekend" class="form-control"
-                                            value="08.30 - 22.00 WIB">
+                                            value="{{ $setting->hours_weekend }}">
                                     </div>
                                 </div>
                                 <div class="form-group">
                                     <label class="font-weight-bold">Catatan Pengiriman / Last Order</label>
                                     <input type="text" name="last_order_note" class="form-control"
-                                        value="Pesanan terakhir diterima 30 menit sebelum kedai tutup.">
+                                        value="{{ $setting->last_order_note }}">
                                 </div>
                             </div>
 
@@ -181,7 +185,7 @@
                                             <div class="input-group-prepend"><span class="input-group-text"><i
                                                         class="ti-instagram"></i></span></div>
                                             <input type="text" name="instagram_url" class="form-control"
-                                                value="https://instagram.com/dapurrasa.id">
+                                                value="{{ $setting->instagram_url }}">
                                         </div>
                                     </div>
                                     <div class="col-md-6 form-group">
@@ -190,7 +194,7 @@
                                             <div class="input-group-prepend"><span class="input-group-text"><i
                                                         class="ti-video-camera"></i></span></div>
                                             <input type="text" name="tiktok_url" class="form-control"
-                                                value="https://tiktok.com/@dapurrasa.id">
+                                                value="{{ $setting->tiktok_url }}">
                                         </div>
                                     </div>
                                     <div class="col-md-6 form-group">
@@ -199,7 +203,7 @@
                                             <div class="input-group-prepend"><span class="input-group-text"><i
                                                         class="ti-facebook"></i></span></div>
                                             <input type="text" name="facebook_url" class="form-control"
-                                                value="https://facebook.com/dapurrasa">
+                                                value="{{ $setting->facebook_url }}">
                                         </div>
                                     </div>
                                     <div class="col-md-6 form-group">
@@ -208,7 +212,7 @@
                                             <div class="input-group-prepend"><span class="input-group-text"><i
                                                         class="ti-youtube"></i></span></div>
                                             <input type="text" name="youtube_url" class="form-control"
-                                                value="https://youtube.com/@dapurrasa">
+                                                value="{{ $setting->youtube_url }}">
                                         </div>
                                     </div>
                                 </div>
