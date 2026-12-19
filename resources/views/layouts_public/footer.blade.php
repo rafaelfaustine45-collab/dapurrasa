@@ -3,17 +3,21 @@
         <div class="row g-4 justify-content-between">
             <div class="col-lg-4">
                 <a class="hw-logo d-flex align-items-center gap-2 mb-3 text-decoration-none" href="{{ route('public.home') }}">
+                    @if($setting->logo)
+                    <img src="{{ asset('storage/'.$setting->logo) }}" alt="{{ $setting->logo }}" class="rounded d-block" style="width:50px; height:50px; object-fit:cover">
+                    @else
                     <span class="hw-logo-mark"><i class="bi bi-fire"></i></span>
-                    <span class="text-white">Dapur<span class="dot text-success">Rasa</span></span>
+                    @endif
+                    <span class="fw-bold fs-4 text-white">{{$setting->shop_name}}</span>
                 </a>
                 <p class="text-white">
-                    Dapur Rasa adalah usaha kuliner UMKM lokal yang menyajikan ragam masakan lezat, higienis, dan dibuat dari bumbu rempah asli pilihan keluarga. Melayani pesanan harian, makan di tempat, serta katering acara.
+                    {{ $setting->description??'Dapur Rasa adalah usaha kuliner UMKM lokal yang menyajikan ragam masakan lezat, higienis, dan dibuat dari bumbu rempah asli pilihan keluarga. Melayani pesanan harian, makan di tempat, serta katering acara.' }}
                 </p>
                 <div class="d-flex gap-3 mt-3">
-                    <a href="https://www.instagram.com/@rafafaustine/" target="_blank" class="text-white fs-5" title="Instagram"><i class="bi bi-instagram"></i></a>
-                    <a href="https://www.tiktok.com/@rafaelfaustine" target="_blank" class="text-white fs-5" title="TikTok"><i class="bi bi-tiktok"></i></a>
-                    <a href="https://www.facebook.com/@rafaellatieffaustine" target="_blank" class="text-white fs-5" title="Facebook"><i class="bi bi-facebook"></i></a>
-                    <a href="https://wa.me/6281280759980" target="_blank" class="text-success fs-5" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                    <a href="{{ $setting->instagram_url }}" target="_blank" class="text-white fs-5" title="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="{{ $setting->tiktok_url }}" target="_blank" class="text-white fs-5" title="TikTok"><i class="bi bi-tiktok"></i></a>
+                    <a href="{{ $setting->facebook_url }}" target="_blank" class="text-white fs-5" title="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="https://wa.me/{{ $setting->whatsapp_number }}" target="_blank" class="text-success fs-5" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
                 </div>
             </div>
 
@@ -32,10 +36,14 @@
             <div class="col-6 col-md-3 col-lg-2">
                 <h6>Jam Buka</h6>
                 <ul class="list-unstyled text-muted small">
-                    <li class="mb-2 text-white"><strong>Senin - Jumat:</strong><br>09.00 - 21.30 WIB</li>
-                    <li class="mb-2 text-white"><strong>Sabtu - Minggu:</strong><br>08.30 - 22.00 WIB</li>
+                    <li class="mb-2 text-white"><strong>Senin - Jumat:</strong><br>{{$setting->hours_weekday??'09.00 - 21.30 WIB'}}</li>
+                    <li class="mb-2 text-white"><strong>Sabtu - Minggu:</strong><br>{{$setting->hours_weekend?? '08.30 - 22.00 WIB'}}</li>
                     <li class="mb-2">
-                        <span class="badge bg-success text-white px-2 py-1">Setiap Hari Buka</span>
+                        @if($setting->is_open)
+                        <span class=" badge bg-success text-white">Buka</span>
+                        @else
+                        <span class=" badge bg-secondary text-white">Tutup</span>
+                        @endif
                     </li>
                 </ul>
             </div>
@@ -44,15 +52,15 @@
                 <h6>Hubungi Kami</h6>
                 <div class="footer-contact-item mb-2 text-muted small d-flex gap-2">
                     <i class="bi bi-geo-alt-fill text-success"></i>
-                    <span>Jl. Melati Raya No. 18, Kebayoran Baru, Jakarta Selatan</span>
+                    <span>{{$setting->address}}</span>
                 </div>
                 <div class="footer-contact-item mb-2 text-muted small d-flex gap-2">
                     <i class="bi bi-whatsapp text-success"></i>
-                    <span>+62 812-8075-9980</span>
+                    <span>{{$setting->whatsapp_number}}</span>
                 </div>
                 <div class="footer-contact-item mb-3 text-muted small d-flex gap-2">
                     <i class="bi bi-envelope-fill text-success"></i>
-                    <span> dapurrasa@gmail.com </span>
+                    <span>{{$setting->email}}</span>
                 </div>
                 <a href="{{ route('admin.login') }}" class="btn btn-sm btn-outline-secondary text-blue" style="font-size: 0.75rem;">
                     <i class="bi bi-lock-fill"></i> Panel Admin CMS
@@ -61,10 +69,10 @@
         </div>
 
         <div class="footer-divider my-4"></div>
-        
+
         <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-3 pb-4">
             <div class="text-white">
-                &copy; {{ date('Y') }} Dapur Rasa UMKM. Hak Cipta Dilindungi. Dibuat dengan bangga untuk memajukan UMKM Indonesia.
+                &copy; {{ date('Y') }} {{$setting->shop_name}}. Hak Cipta Dilindungi. Dibuat dengan bangga untuk memajukan UMKM Indonesia.
             </div>
             <div class="text-white">
                 <span><i class="bi bi-shield-check text-success"></i> 100% Halal</span>

@@ -2,15 +2,21 @@
     <div class="container">
         <!-- Brand Logo -->
         <a class="hw-logo d-flex align-items-center gap-2" href="{{ route('public.home') }}">
-            <span class="hw-logo-mark"><i class="bi bi-fire"></i></span>
-            <span>Dapur<span class="dot text-success">Rasa</span></span>
+            @if($setting->logo)
+            <img src="{{ asset('storage/'. $setting->logo) }}" alt="{{ $setting->logo }}" class="rounded mb-2 d-block" style="width:50px; height:36px; object-fit:cover">
+            @else
+            <span class="hw-logo-mark">
+                <i class="bi bi-fire"></i>
+            </span>
+            @endif
+            <span>{{ $setting->shop_name}}</span>
         </a>
-        
+
         <!-- Mobile Toggle Button -->
         <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
             <i class="bi bi-list fs-2 text-dark"></i>
         </button>
-        
+
         <!-- Menu Items -->
         <div class="collapse navbar-collapse" id="navMenu">
             <ul class="navbar-nav nav-hw mx-auto mt-3 mt-lg-0">
@@ -36,7 +42,7 @@
                     <a class="nav-link {{ request()->routeIs('public.faq.*') ? 'active' : '' }}" href="{{ route('public.faq.index') }}">FAQ</a>
                 </li>
             </ul>
-            
+
             <!-- User Login / Member & WhatsApp Order Buttons -->
             <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
                 <!-- Dropdown Pilihan Login (Pelanggan vs Admin) -->
@@ -69,7 +75,7 @@
                 </div>
 
                 <!-- Tombol Pesan Cepat via WA -->
-                <a href="https://wa.me/6281280759980?text=Halo%20Admin%20Dapur%20Rasa,%20saya%20ingin%20tanya%20menu%20dan%20cara%20pemesanan." target="_blank" class="btn-hw-primary d-inline-flex align-items-center gap-2">
+                <a href="https://wa.me/{{$setting->whatsapp_number}}?text=Halo%20Admin%20{{ urlencode($setting->shop_name) }},%20saya%20ingin%20tanya%20menu%20dan%20cara%20pemesanan." target="_blank" class="btn-hw-primary d-inline-flex align-items-center gap-2">
                     <i class="bi bi-whatsapp"></i> <span>Pesan Sekarang</span>
                 </a>
             </div>

@@ -55,7 +55,7 @@
                                 <button type="button" class="btn btn-sm btn-outline-secondary rounded-circle" data-bs-toggle="modal" data-bs-target="#menuDetailModal{{$menu->id}}" title="Lihat Detail">
                                     <i class="bi bi-eye"></i>
                                 </button>
-                                <a href="https://wa.me/6281280759980?text=Halo%20Admin%20Dapur%20Rasa,%20saya%20mau%20pesan%20{{ ($menu->name) }} %20Seharga: {{number_format($menu->price , 0,',',',')}}." target="_blank" class="btn btn-sm btn-success rounded-pill px-3 py-2 fw-bold d-inline-flex align-items-center gap-1">
+                                <a href="https://wa.me/{{ $setting->whatsapp_number }}?text=Halo%20Admin{{ urlencode($setting->shop_name) }},%20mau%20pesan%20{{ ($menu->name) }} %20Seharga: {{number_format($menu->price , 0,',',',')}}." target="_blank" class="btn btn-sm btn-success rounded-pill px-3 py-2 fw-bold d-inline-flex align-items-center gap-1">
                                     <i class="bi bi-whatsapp"></i> Pesan
                                 </a>
                             </div>
@@ -76,7 +76,7 @@
                             <p class="text-muted small">
                                 {{ $menu->description}}
                             </p>
-                            <a href="https://wa.me/6281280759980?text=Halo%20Admin%20Dapur%20Rasa,%20saya%20mau%20pesan*{{ $menu->name }}*l*%20seharga%20({{number_format($menu->price,0,',','.')}})." target="_blank" class="btn btn-success w-100 rounded-pill py-2 fw-bold">
+                            <a href="https://wa.me/{{ $setting->whatsapp_number }}?text=Halo%20Admin{{ urlencode($setting->shop_name) }},%20saya%20mau%20pesan*{{ $menu->name }}*l*%20seharga%20({{number_format($menu->price,0,',','.')}})." target="_blank" class="btn btn-success w-100 rounded-pill py-2 fw-bold">
                                 <i class="bi bi-whatsapp me-2"> </i>Pesan Langsung via WhatsApp boskuuhh
                             </a>
                         </div>
@@ -100,7 +100,7 @@
                     </p>
                 </div>
                 <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
-                    <a href="https://wa.me/6281280759980?text=Halo%20Admin,%20saya%20ingin%20konsultasi%20paket%20katering/nasi%20box." target="_blank" class="btn btn-light text-success btn-lg rounded-pill px-4 fw-bold">
+                    <a href="https://wa.me/{{ $setting->whatsapp_number }}?text=Halo%20Admin,%20saya%20ingin%20konsultasi%20paket%20katering/nasi%20box." target="_blank" class="btn btn-light text-success btn-lg rounded-pill px-4 fw-bold">
                         <i class="bi bi-whatsapp"></i> Hubungi Tim Katering
                     </a>
                 </div>

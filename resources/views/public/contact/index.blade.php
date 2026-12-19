@@ -3,7 +3,7 @@
     <header class="py-5 bg-light border-bottom">
         <div class="container py-4 text-center">
             <span class="eyebrow text-success fw-bold"><i class="bi bi-geo-alt-fill"></i> Hubungi Kami</span>
-            <h1 class="display-5 fw-bold mt-2">Lokasi & Kontak Dapur Rasa</h1>
+            <h1 class="display-5 fw-bold mt-2">{{$setting->shop_name}}</h1>
             <p class="text-muted mx-auto" style="max-width: 650px;">
                 Kami selalu senang mendengar dari Anda! Silakan mampir ke kedai kami atau hubungi kami lewat WhatsApp untuk informasi pemesanan.
             </p>
@@ -23,7 +23,7 @@
                         </div>
                         <div>
                             <h6 class="fw-bold mb-1">Alamat Kedai</h6>
-                            <p class="text-muted small mb-0">Jl. Melati Raya No. 18, Kebayoran Baru, Jakarta Selatan, DKI Jakarta 12160</p>
+                            <p class="text-muted small mb-0">{{$setting->address?? '-'}}</p>
                         </div>
                     </div>
 
@@ -33,8 +33,8 @@
                         </div>
                         <div>
                             <h6 class="fw-bold mb-1">Pemesanan WhatsApp</h6>
-                            <p class="text-muted small mb-1">+62 812-8075-9980 (Respon Cepat)</p>
-                            <a href="https://wa.me/6281280759980" target="_blank" class="text-success small fw-bold text-decoration-none">Klik untuk chat langsung &rarr;</a>
+                            <p class="text-muted small mb-1">{{ $setting->whatsapp_number }} (Respon Cepat)</p>
+                            <a href="https://wa.me/{{ $setting->whatsapp_number }}" target="_blank" class="text-success small fw-bold text-decoration-none">Klik untuk chat langsung &rarr;</a>
                         </div>
                     </div>
 
@@ -44,7 +44,7 @@
                         </div>
                         <div>
                             <h6 class="fw-bold mb-1">Jam Operasional</h6>
-                            <p class="text-muted small mb-0">Senin - Jumat: 09.00 - 21.30 WIB<br>Sabtu - Minggu: 08.30 - 22.00 WIB</p>
+                            <p class="text-muted small mb-0">Senin - Jumat:{{$setting->hours_weekday??' 09.00 - 21.30 WIB'}}<br>Sabtu - Minggu:{{$setting->hours_weekend??'08.30 - 22.00 WIB'}}</p>
                         </div>
                     </div>
 
@@ -54,14 +54,14 @@
                         </div>
                         <div>
                             <h6 class="fw-bold mb-1">Email Resmi</h6>
-                            <p class="text-muted small mb-0">dapurrasa@gmail.com / katering@dapurrasa.id</p>
+                            <p class="text-muted small mb-0">{{$setting->email}}</p>
                         </div>
                     </div>
                 </div>
 
                 <!-- Google Maps Embed -->
                 <div class="rounded-4 overflow-hidden shadow-sm" style="height: 250px;">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126920.2878939634!2d106.7594779!3d-6.2293867!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e945e34b9d%3A0x5371bf0fdad786a2!2sJakarta%20Selatan!5e0!3m2!1sid!2sid!4v1698912345678!5m2!1sid!2sid" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    <iframe src="{{ $setting->maps_iframe }}" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
                 </div>
             </div>
 
@@ -89,7 +89,7 @@
                             </ul>
                         </div>
                     @endif
-                    
+
                     <form action="{{ route('public.contact.store') }}" method="POST">
                         @csrf
                         <div class="mb-3">

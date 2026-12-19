@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title ? $title . ' — Dapur Rasa UMKM' : 'Dapur Rasa — Cita Rasa Kuliner Autentik Nusantara' }}</title>
-    <meta name="description" content="{{ $description ?? 'Nikmati aneka hidangan lezat khas UMKM dengan bahan segar berkualitas, resep turun temurun, halal, dan harga terjangkau. Pesan mudah via WhatsApp.' }}">
-    
+    <title> {{ $title ? $title . ' - ' . $setting->shop_name : $setting->tagline??'cita rasa kuliner autentik nuasantara' }}</title>
+    <meta name="description" content="{{ $setting->description ?? 'Nikmati aneka hidangan lezat khas UMKM dengan bahan segar berkualitas, resep turun temurun, halal, dan harga terjangkau. Pesan mudah via WhatsApp.' }}">
+
     <!-- CSS Layout Public -->
     @include('layouts_public.css')
     @stack('styles')
@@ -37,7 +37,7 @@
     </main>
 
     <!-- Floating WhatsApp Action Button -->
-    <a href="https://wa.me/6281280759980?text=Halo%20Admin%20Dapur%20Rasa,%20saya%20mau%20pesan%20menu%20makanan." target="_blank" class="btn-whatsapp-float" title="Pesan langsung lewat WhatsApp">
+    <a href="https://wa.me/{{$setting->whatsapp_number}}?text=Halo%20Admin%20 {{ urlencode($setting->shop_name) }},%20saya%20mau%20pesan%20menu%20makanan." target="_blank" class="btn-whatsapp-float" title="Pesan langsung lewat WhatsApp">
         <i class="bi bi-whatsapp fs-5"></i>
         <span>Pesan via WhatsApp</span>
     </a>

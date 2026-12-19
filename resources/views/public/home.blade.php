@@ -12,9 +12,11 @@
             <div class="row align-items-center g-5">
                 <div class="col-lg-6" data-aos="fade-right">
                     <div class="d-inline-flex align-items-center gap-2 mb-3">
-                        <span class="status-badge-open">
-                            <span class="status-pulse"></span> BUKA HARI INI: 09.00 - 21.30 WIB
-                        </span>
+                        @if ($setting->is_open)
+                        <span class="badge bg-success text-white">BUKA HARI INI:{{$setting->hours_weekday ??'09:00 - 21:30'}}</span>
+                        @else
+                        <span class="badge bg-secondary text-white">TUTUP</span>
+                        @endif
                         <span class="badge bg-warning text-dark font-weight-bold px-3 py-2 rounded-pill">
                             <i class="bi bi-star-fill text-dark"></i> 4.9 (1.200+ Review)
                         </span>
@@ -37,7 +39,7 @@
                         <a href="#menu" class="btn-hw-primary d-inline-flex align-items-center gap-2">
                             <span>Jelajahi Menu</span> <i class="bi bi-arrow-down-circle"></i>
                         </a>
-                        <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Dapur%20Rasa,%20saya%20mau%20pesan%20menu%20untuk%20makan%20siang/malam."
+                        <a href="https://wa.me/{{$setting->whatsapp_number}}?text=Halo%20Admin%20{{urlencode($setting->shop_name) }},%20saya%20mau%20pesan%20menu%20untuk%20makan%20siang/malam."
                             target="_blank" class="btn-hw-outline d-inline-flex align-items-center gap-2">
                             <i class="bi bi-whatsapp text-success"></i> <span>Pesan Cepat via WA</span>
                         </a>
@@ -186,7 +188,7 @@
                                     <div class="fw-bold text-success fs-5">Rp
                                         {{number_format($menu->price,0, ',', '.')}}</div>
                                 </div>
-                                <a href="https://wa.me/6281280759980?text=Halo%20Admin%20Dapur%20Rasa,%20saya%20mau%20pesan%20*{{$menu->name}}*%20harga%20{{number_format($menu->price,0,',','.')}} "
+                                <a href="https://wa.me/{{ $setting->whatsapp_number }}?text=Halo%20Admin%20{{ urlencode($setting->shop_name) }},%20saya%20mau%20pesan%20*{{$menu->name}}*%20harga%20{{number_format($menu->price,0,',','.')}} "
                                     target="_blank"
                                     class="btn btn-sm btn-success rounded-pill px-3 py-2 fw-bold d-inline-flex align-items-center gap-1">
                                     <i class="bi bi-whatsapp"></i> Pesan
@@ -522,8 +524,7 @@
                             </div>
                             <div>
                                 <h6 class="fw-bold mb-0">Alamat Kedai</h6>
-                                <span class="text-muted small">Jl. Melati Raya No. 18, Kebayoran Baru, Jakarta
-                                    Selatan</span>
+                                <span class="text-muted small">{{$setting->address?? '-'}}</span>
                             </div>
                         </div>
 
@@ -534,7 +535,7 @@
                             </div>
                             <div>
                                 <h6 class="fw-bold mb-0">Nomor WhatsApp</h6>
-                                <span class="text-muted small">+62 812-3456-7890 (Fast Response)</span>
+                                <span class="text-muted small">{{$setting->whatsapp_number}}</span>
                             </div>
                         </div>
 
@@ -545,7 +546,7 @@
                             </div>
                             <div>
                                 <h6 class="fw-bold mb-0">Jam Buka Setiap Hari</h6>
-                                <span class="text-muted small">09.00 - 21.30 WIB</span>
+                                <span class="text-muted small">{{$setting->hours_weekday??'09.00 - 21.30 WIB'}}</span>
                             </div>
                         </div>
                     </div>
@@ -553,7 +554,7 @@
                     <!-- Embed Google Maps -->
                     <div class="mt-4 rounded-4 overflow-hidden shadow-sm" style="height: 200px;">
                         <iframe
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126920.2878939634!2d106.7594779!3d-6.2293867!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e945e34b9d%3A0x5371bf0fdad786a2!2sJakarta%20Selatan!5e0!3m2!1sid!2sid!4v1698912345678!5m2!1sid!2sid"
+                            src="{{ $setting->maps_iframe }}"
                             width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
                             referrerpolicy="no-referrer-when-downgrade"></iframe>
                     </div>
