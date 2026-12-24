@@ -11,6 +11,7 @@ use App\Http\Controllers\Public\ContactController;
 use App\Http\Controllers\Public\TestimonialController as PublicTestimonialController;
 use App\Http\Controllers\Admin\MessageController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\OrderController;
 use App\Models\Menu;
 use App\Models\Article;
 use App\Models\Gallery;
@@ -139,9 +140,7 @@ Route::prefix('admin')->name('admin.')->group(function (){
         Route::resource('menus',
         MenuController::class);
 
-        Route::get('/orders', function(){
-            return view('admin.orders.index');
-        })->name('orders.index');
+        Route::resource('orders', OrderController::class);
 
         Route::resource('messages',MessageController::class);
 
