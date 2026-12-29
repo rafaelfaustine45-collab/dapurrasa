@@ -20,11 +20,11 @@
     <div class="row mb-3">
         <div class="col-md-12">
             <div class="btn-group" role="group">
-                <button type="button" class="btn btn-primary btn-sm font-weight-bold">Semua Pesanan (18)</button>
-                <button type="button" class="btn btn-outline-secondary btn-sm">Menunggu Konfirmasi (3)</button>
-                <button type="button" class="btn btn-outline-secondary btn-sm">Sedang Dimasak (4)</button>
-                <button type="button" class="btn btn-outline-secondary btn-sm">Selesai (10)</button>
-                <button type="button" class="btn btn-outline-secondary btn-sm">Dibatalkan (1)</button>
+                <a href="{{route('admin.orders.index')}}" class="btn btn-sm {{ !request('status') }}">semua pesanan</a>
+                <a href="{{route('admin.orders.index',['status'=>'pending'])}}" class="btn btn-sm {{ request('status')==='pending'?'btn-primary font-weight-bold':'btn-outline-secondary'}}">pesanan masuk</a>
+                <a href="{{route('admin.orders.index',['status'=>'processing'])}}" class="btn btn-sm {{ request('status')==='processing'?'btn-primary font-weight-bold':'btn-outline-secondary'}}">pesanan diproses</a>
+                <a href="{{route('admin.orders.index',['status'=>'completed'])}}" class="btn btn-sm {{ request('status')==='completed'?'btn-primary font-weight-bold':'btn-outline-secondary'}}">pesanan selesai</a>
+                <a href="{{route('admin.orders.index',['status'=>'cancelled'])}}" class="btn btn-sm {{ request('status')==='cancelled'?'btn-primary font-weight-bold':'btn-outline-secondary' }}">pesanan dibatalkan</a>
             </div>
         </div>
     </div>
@@ -34,6 +34,24 @@
             <div class="card">
                 <div class="card-body">
                     <div class="table-responsive">
+
+                        @if(session('success'))
+                        <div class="alert alert-success alert-dismissible fade show">
+                            <i class="ti-check mr-2"></i>
+                            {{ session('success') }}
+                        </div>
+                        @endif
+
+                        @if ($errors->any())
+                        <div class="alert alert-danger">
+                            <ul class="mb-0">
+                                @foreach($errors->all() as $error)
+                                <li>{{$error}}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                        @endif
+
                         <table class="table table-hover">
                             <thead>
                                 <tr>
@@ -47,18 +65,19 @@
                                     <th style="width: 160px;">Aksi</th>
                                 </tr>
                             </thead>
+
+                            @forelse($orders as $order)
                             <tbody>
-                                <!-- Order 1 -->
                                 <tr>
-                                    <td><strong class="text-primary font-weight-bold">#ORD-1092</strong></td>
-                                    <td><small class="text-muted">Hari ini, 12:45</small></td>
+                                    <td><strong class="text-primary font-weight-bold">{{$order->order_number}}</strong></td>
+                                    <td><small class="text-muted">{{$order->created_at->diffForHumans()}}</small></td>
                                     <td>
-                                        <div class="font-weight-bold">Budi Santoso</div>
-                                        <small class="text-muted">0812-9876-5432</small>
+                                        <div class="font-weight-bold">{{ $order->customer_name}}</div>
+                                        <small class="text-muted">{{$order->customer_phone}}</small>
                                     </td>
-                                    <td><span class="badge badge-outline-warning">Delivery</span></td>
-                                    <td>2x Ayam Bakar Madu, 2x Es Jeruk</td>
-                                    <td><strong class="text-success">Rp 80.000</strong></td>
+                                    <td><span class="badge badge-outline-warning">{{$order->order_type}}</span></td>
+                                    <td>{{Str::limit($order->order_items,45)}}</td>
+                                    <td><strong class="text-success">{{number_format($order->total_amount , 0,',','.')}}</strong></td>
                                     <td><span class="badge badge-warning">Menunggu</span></td>
                                     <td>
                                         <button type="button" class="btn btn-info btn-sm p-2" data-toggle="modal" data-target="#modalDetailPesanan1" title="Lihat Rincian">
@@ -72,51 +91,9 @@
                                         </button>
                                     </td>
                                 </tr>
-
-                                <!-- Order 2 -->
-                                <tr>
-                                    <td><strong class="text-primary font-weight-bold">#ORD-1091</strong></td>
-                                    <td><small class="text-muted">Hari ini, 11:20</small></td>
-                                    <td>
-                                        <div class="font-weight-bold">Siti Rahma</div>
-                                        <small class="text-muted">0857-1234-8899</small>
-                                    </td>
-                                    <td><span class="badge badge-outline-info">Dine In</span></td>
-                                    <td>1x Iga Sapi Bakar, 1x Es Kopi Aren</td>
-                                    <td><strong class="text-success">Rp 60.000</strong></td>
-                                    <td><span class="badge badge-info">Diproses</span></td>
-                                    <td>
-                                        <button type="button" class="btn btn-info btn-sm p-2" data-toggle="modal" data-target="#modalDetailPesanan1" title="Lihat Rincian">
-                                            <i class="ti-eye"></i>
-                                        </button>
-                                        <a href="https://wa.me/6285712348899" target="_blank" class="btn btn-success btn-sm p-2" title="Chat WhatsApp">
-                                            <i class="ti-comment"></i>
-                                        </a>
-                                    </td>
-                                </tr>
-
-                                <!-- Order 3 -->
-                                <tr>
-                                    <td><strong class="text-primary font-weight-bold">#ORD-1090</strong></td>
-                                    <td><small class="text-muted">Kemarin, 16:15</small></td>
-                                    <td>
-                                        <div class="font-weight-bold">PT Maju Makmur (Katering)</div>
-                                        <small class="text-muted">0811-2233-4455</small>
-                                    </td>
-                                    <td><span class="badge badge-outline-success">Katering Kotak</span></td>
-                                    <td>25x Nasi Kotak Komplit Rempah</td>
-                                    <td><strong class="text-success">Rp 600.000</strong></td>
-                                    <td><span class="badge badge-success">Selesai</span></td>
-                                    <td>
-                                        <button type="button" class="btn btn-info btn-sm p-2" data-toggle="modal" data-target="#modalDetailPesanan1" title="Lihat Rincian">
-                                            <i class="ti-eye"></i>
-                                        </button>
-                                        <a href="https://wa.me/6281122334455" target="_blank" class="btn btn-success btn-sm p-2" title="Chat WhatsApp">
-                                            <i class="ti-comment"></i>
-                                        </a>
-                                    </td>
-                                </tr>
                             </tbody>
+                            @empty
+                            @endforelse
                         </table>
                     </div>
                 </div>
