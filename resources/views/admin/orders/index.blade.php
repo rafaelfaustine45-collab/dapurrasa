@@ -5,7 +5,8 @@
             <div class="d-flex justify-content-between align-items-center">
                 <div>
                     <h3 class="font-weight-bold mb-0">Manajemen Pesanan Masuk</h3>
-                    <p class="text-muted small">Pantau pesanan dari website dan WhatsApp, perbarui status pengiriman dan pembayaran.</p>
+                    <p class="text-muted small">Pantau pesanan dari website dan WhatsApp, perbarui status pengiriman dan
+                        pembayaran.</p>
                 </div>
                 <div class="d-flex gap-2">
                     <button class="btn btn-outline-primary btn-sm" onclick="window.print()">
@@ -20,11 +21,21 @@
     <div class="row mb-3">
         <div class="col-md-12">
             <div class="btn-group" role="group">
-                <a href="{{route('admin.orders.index')}}" class="btn btn-sm {{ !request('status') }}">semua pesanan</a>
-                <a href="{{route('admin.orders.index',['status'=>'pending'])}}" class="btn btn-sm {{ request('status')==='pending'?'btn-primary font-weight-bold':'btn-outline-secondary'}}">pesanan masuk</a>
-                <a href="{{route('admin.orders.index',['status'=>'processing'])}}" class="btn btn-sm {{ request('status')==='processing'?'btn-primary font-weight-bold':'btn-outline-secondary'}}">pesanan diproses</a>
-                <a href="{{route('admin.orders.index',['status'=>'completed'])}}" class="btn btn-sm {{ request('status')==='completed'?'btn-primary font-weight-bold':'btn-outline-secondary'}}">pesanan selesai</a>
-                <a href="{{route('admin.orders.index',['status'=>'cancelled'])}}" class="btn btn-sm {{ request('status')==='cancelled'?'btn-primary font-weight-bold':'btn-outline-secondary' }}">pesanan dibatalkan</a>
+                <a href="{{route('admin.orders.index')}}"
+                    class="btn btn-sm {{ !request('status')?' btn-primary font-weight-bold  ':'btn-outline-secondary' }}">semua
+                    pesanan</a>
+                <a href="{{route('admin.orders.index',['status'=>'pending'])}}"
+                    class="btn btn-sm {{ request('status')==='pending'?'btn-primary font-weight-bold':'btn-outline-secondary'}}">pesanan
+                    masuk</a>
+                <a href="{{route('admin.orders.index',['status'=>'processing'])}}"
+                    class="btn btn-sm {{ request('status')==='processing'?'btn-primary font-weight-bold':'btn-outline-secondary'}}">pesanan
+                    diproses</a>
+                <a href="{{route('admin.orders.index',['status'=>'completed'])}}"
+                    class="btn btn-sm {{ request('status')==='completed'?'btn-primary font-weight-bold':'btn-outline-secondary'}}">pesanan
+                    selesai</a>
+                <a href="{{route('admin.orders.index',['status'=>'cancelled'])}}"
+                    class="btn btn-sm {{ request('status')==='cancelled'?'btn-primary font-weight-bold':'btn-outline-secondary' }}">pesanan
+                    dibatalkan</a>
             </div>
         </div>
     </div>
@@ -66,10 +77,11 @@
                                 </tr>
                             </thead>
 
-                            @forelse($orders as $order)
                             <tbody>
+                                @forelse($orders as $order)
                                 <tr>
-                                    <td><strong class="text-primary font-weight-bold">{{$order->order_number}}</strong></td>
+                                    <td><strong class="text-primary font-weight-bold">{{$order->order_number}}</strong>
+                                    </td>
                                     <td><small class="text-muted">{{$order->created_at->diffForHumans()}}</small></td>
                                     <td>
                                         <div class="font-weight-bold">{{ $order->customer_name}}</div>
@@ -77,23 +89,53 @@
                                     </td>
                                     <td><span class="badge badge-outline-warning">{{$order->order_type}}</span></td>
                                     <td>{{Str::limit($order->order_items,45)}}</td>
-                                    <td><strong class="text-success">{{number_format($order->total_amount , 0,',','.')}}</strong></td>
-                                    <td><span class="badge badge-warning">Menunggu</span></td>
+                                    <td><strong
+                                            class="text-success"> Rp.{{number_format($order->total_amount , 0,',','.')}}</strong>
+                                    </td>
                                     <td>
-                                        <button type="button" class="btn btn-info btn-sm p-2" data-toggle="modal" data-target="#modalDetailPesanan1" title="Lihat Rincian">
+                                        @if($order->status =='pending')
+                                        <span class="badge badge-warning">Menunggu Bro</span>
+                                        @elseif($order->status =='processing')
+                                        <span class="badge badge-info">Diproses Bro</span>
+                                        @elseif($order->status == 'delivered')
+                                        <span class="badge badge-primary">Di Antar Bro</span>
+                                        @elseif($order->status == 'completed')
+                                        <span class="badge badge-success">Selesai bro</span>
+                                        @else
+                                        <span class="badge badge-danger">Ditolak Bro</span>
+                                        @endif
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn btn-info btn-sm p-2" data-toggle="modal"
+                                            data-target="#modalDetailPesanan{{ $order->id }}" title="Lihat Rincian">
                                             <i class="ti-eye"></i>
                                         </button>
-                                        <a href="https://wa.me/6281298765432?text=Halo%20Budi,%20pesanan%20kamu%20#ORD-1092%20sudah%20diterima%20dan%20sedang%20disiapkan." target="_blank" class="btn btn-success btn-sm p-2" title="Chat WhatsApp">
+                                        <a href="https://wa.me/{{ preg_replace('/^0/','62',preg_replace('/[^0-9]/','',$order->customer_phone)) }}"
+                                            target="_blank" class="btn btn-success btn-sm p-2" title="Chat WhatsApp">
                                             <i class="ti-comment"></i>
                                         </a>
-                                        <button type="button" class="btn btn-secondary btn-sm p-2" title="Cetak Struk" onclick="alert('Cetak struk siap diimplementasikan!')">
-                                            <i class="ti-printer"></i>
-                                        </button>
+
+                                        <form action="{{ route('admin.orders.destroy',$order->id) }}"
+                                            method="POST"
+                                            class="d-inline"
+                                            onsubmit="return confirm('Yakin Mau Hapus Orderan Ini?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-danger btn-sm p-2"
+                                            title="hapus orderan">
+                                            <i class="ti-trash"></i>
+                                            </button>
+                                        </form>
                                     </td>
                                 </tr>
+                                @empty
+                                <tr>
+                                    <td colspan="8" class="text-center">
+                                        <p class="text-muted">Belum Ada Pesanan Boscuuu</p>
+                                    </td>
+                                </tr>
+                                @endforelse
                             </tbody>
-                            @empty
-                            @endforelse
                         </table>
                     </div>
                 </div>
@@ -125,7 +167,8 @@
 
                     <h6>Alamat Pengantaran:</h6>
                     <p class="text-muted small bg-light p-2 rounded">
-                        Jl. Radio Dalam No. 45, RT 02/RW 05, Kebayoran Baru, Jakarta Selatan. (Pagar hitam depan pos satpam).
+                        Jl. Radio Dalam No. 45, RT 02/RW 05, Kebayoran Baru, Jakarta Selatan. (Pagar hitam depan pos
+                        satpam).
                     </p>
 
                     <h6>Menu yang Dipesan:</h6>
@@ -157,7 +200,8 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Tutup</button>
-                    <a href="https://wa.me/6281298765432?text=Halo%20Budi,%20pesanan%20kamu%20#ORD-1092%20sedang%20kami%20siapkan." target="_blank" class="btn btn-success btn-sm">
+                    <a href="https://wa.me/6281298765432?text=Halo%20Budi,%20pesanan%20kamu%20#ORD-1092%20sedang%20kami%20siapkan."
+                        target="_blank" class="btn btn-success btn-sm">
                         <i class="ti-comment mr-1"></i> Konfirmasi via WhatsApp
                     </a>
                 </div>
@@ -166,4 +210,3 @@
     </div>
 
 </x-admin>
-
