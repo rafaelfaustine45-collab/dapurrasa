@@ -144,11 +144,12 @@
     </div>
 
     <!-- Modal Detail Pesanan 1 -->
-    <div class="modal fade" id="modalDetailPesanan1" tabindex="-1" role="dialog" aria-hidden="true">
+    @foreach ( $orders as $order )
+    <div class="modal fade" id="modalDetailPesanan{{ $order->id }}" tabindex="-1" role="dialog" aria-hidden="true">
         <div class="modal-dialog modal-md" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title font-weight-bold">Rincian Pesanan #ORD-1092</h5>
+                    <h5 class="modal-title font-weight-bold">Rincian Pesanan {{$order->order_number}}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -156,51 +157,66 @@
                 <div class="modal-body">
                     <div class="d-flex justify-content-between mb-3 border-bottom pb-2">
                         <div>
-                            <strong>Nama Pemesan:</strong> Budi Santoso<br>
-                            <small class="text-muted">WhatsApp: 0812-9876-5432</small>
+                            <strong>Nama Pemesan:</strong> {{$order->customer_name}}<br>
+                            <small class="text-muted">WhatsApp: {{ $order->customer_phone}}</small>
                         </div>
                         <div class="text-right">
-                            <span class="badge badge-warning">Menunggu Konfirmasi</span><br>
-                            <small class="text-muted">Metode: Delivery</small>
+                            @if ($order->status=='pending')
+                            <span class="badge badge-warning">menunggu</span>
+                            @elseif($order->status=='processing')
+                            <span class="badge badge-info">Diproses</span>
+                            @elseif($order->status=='delivered')
+                            <span class="badge badge-primary">Diantarkan</span>
+                            @elseif($order->status=='completed')
+                            <span class="badge badge-success">Selesai</span>
+                            @else
+                            <span class="badge badge-danger">Ditolak broo</span>
+                            @endif
+                            <br>
+
+                            <small class="text-muted">Metode:{{ $order->order_type }} </small>
                         </div>
                     </div>
 
                     <h6>Alamat Pengantaran:</h6>
                     <p class="text-muted small bg-light p-2 rounded">
-                        Jl. Radio Dalam No. 45, RT 02/RW 05, Kebayoran Baru, Jakarta Selatan. (Pagar hitam depan pos
-                        satpam).
+                        {{ $order->delivery_address ??'-' }}
                     </p>
 
                     <h6>Menu yang Dipesan:</h6>
                     <table class="table table-sm mb-3">
                         <tr>
-                            <td>2x Ayam Bakar Madu Spesial</td>
-                            <td class="text-right">Rp 56.000</td>
+                            <td colspan="2">{{$order->order_items}}</td>
                         </tr>
-                        <tr>
-                            <td>2x Es Jeruk Kasturi Selasih</td>
-                            <td class="text-right">Rp 24.000</td>
-                        </tr>
+
                         <tr class="font-weight-bold border-top">
                             <td>Total Pembayaran:</td>
-                            <td class="text-right text-success">Rp 80.000</td>
+                            <td class="text-right text-success">Rp. {{number_format($order->total_amount , 0,',','.')}}</td>
                         </tr>
                     </table>
 
-                    <div class="form-group mb-0">
+                    <form action="{{ route('admin.orders.update', $order->id)}}"
+                        method="POST">
+                        @csrf
+                        @method('PUT')
+                        <div class="form-group mb-0">
                         <label class="font-weight-bold">Ubah Status Pesanan:</label>
-                        <select class="form-control form-control-sm">
-                            <option value="pending" selected>Menunggu Konfirmasi</option>
-                            <option value="processing">Sedang Dimasak / Diproses</option>
-                            <option value="delivered">Sedang Diantar</option>
-                            <option value="completed">Selesai</option>
-                            <option value="cancelled">Batalkan Pesanan</option>
+                        <select name="status" class="form-control form-control-sm">
+                            <option value="pending" {{$order->status=='pending' ?'selected':''}}>Menunggu Konfirmasi</option>
+                            <option value="processing" {{ $order->status=='processing'?'selected':'' }}>Sedang Dimasak / Diproses</option>
+                            <option value="delivered" {{ $order->status=='delivered'?'selected':'' }}>Sedang Diantar</option>
+                            <option value="completed" {{ $order->status=='completed'?'selected':'' }}>Selesai</option>
+                            <option value="cancelled" {{ $order->status=='cancelled'?'selected':'' }}>Batalkan Pesanan</option>
                         </select>
-                    </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-sm mt-2">
+                            Simpan Status
+                        </button>
+                    </form>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Tutup</button>
-                    <a href="https://wa.me/6281298765432?text=Halo%20Budi,%20pesanan%20kamu%20#ORD-1092%20sedang%20kami%20siapkan."
+                    <a href="https://wa.me/{{preg_replace('/^0/','62', preg_replace('/[^0-9]/','',$order->customer_phone))}}?text=Halo%20{{ urlencode($order->customer_name) }},%20pesanan%20kamu%20{{urlencode($order->order_number)}}%20sedang%20kami%20siapkan."
                         target="_blank" class="btn btn-success btn-sm">
                         <i class="ti-comment mr-1"></i> Konfirmasi via WhatsApp
                     </a>
@@ -208,5 +224,6 @@
             </div>
         </div>
     </div>
+    @endforeach
 
 </x-admin>
